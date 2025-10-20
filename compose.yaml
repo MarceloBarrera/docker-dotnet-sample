@@ -8,6 +8,11 @@
 # database or a cache. For examples, see the Awesome Compose repository:
 # https://github.com/docker/awesome-compose
 services:
+  test-runner:
+    image: mcr.microsoft.com/dotnet/sdk:8.0-alpine
+    volumes:
+      - .:/source
+    working_dir: /source
   server:
     build:
       context: .
